@@ -1,0 +1,40 @@
+version: "3.8"
+
+services: # Список программ
+  # Наше приложение (PHP)
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    volumes:
+      - .:/var/www/html # Прокидываем файлы с твоего ПК внутрь контейнера
+    networks:
+      - rpg-network
+
+  # Веб-сервер (Nginx)
+  web:
+    image: nginx:alpine
+    ports:
+      - "8080:80" # Сайт будет доступен по адресу localhost:8080
+    volumes:
+      - .:/var/www/html
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - app # Ждем, пока запустится PHP
+    networks:
+      - rpg-network
+
+  # База данных (MySQL)
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: rpg
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "33061:3306" # Доступ к БД снаружи по порту 33061
+    networks:
+      - rpg-network
+
+networks:
+  rpg-network:
+    driver: bridge
