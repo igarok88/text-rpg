@@ -12,3 +12,6 @@ RUN apt-get update && apt-get install -y \
 
 # Указываем рабочую директорию внутри контейнера
 WORKDIR /var/www/html
+
+# Это самый современный способ скопировать Composer
+COPY --from=composer:latest /usr/bin/composer /usr/bin/composer

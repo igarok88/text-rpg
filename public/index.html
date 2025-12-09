@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Text RPG</title>
+    <style>
+      body {
+        font-family: monospace;
+        padding: 20px;
+        background: #222;
+        color: #eee;
+      }
+      .battle-box {
+        border: 1px solid #555;
+        padding: 20px;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+      .stats {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 20px;
+      }
+      .bar {
+        width: 100%;
+        background: #444;
+        height: 20px;
+        margin-top: 5px;
+      }
+      .hp-fill {
+        height: 100%;
+        background: #e74c3c;
+        width: 100%;
+        transition: width 0.3s;
+      }
+      #log {
+        height: 150px;
+        overflow-y: auto;
+        border: 1px solid #444;
+        padding: 10px;
+        margin-bottom: 20px;
+        font-size: 0.9em;
+        color: #aaa;
+      }
+      button {
+        background: #3498db;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        cursor: pointer;
+        font-size: 1.2em;
+      }
+      button:hover {
+        background: #2980b9;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="battle-box">
+      <h1>⚔️ Battle Arena</h1>
+
+      <div class="stats">
+        <div style="width: 45%">
+          <h3 id="hero-name">Hero</h3>
+          <div>HP: <span id="hero-hp-text">Загрузка...</span></div>
+          <div class="bar"><div id="hero-hp-bar" class="hp-fill"></div></div>
+        </div>
+
+        <div
+          id="monster-container"
+          style="width: 45%; text-align: right; opacity: 0.5"
+        >
+          <h3 id="monster-name">No Enemy</h3>
+          <div>HP: <span id="monster-hp-text">???</span></div>
+          <div class="bar">
+            <div
+              id="monster-hp-bar"
+              class="hp-fill"
+              style="width: 100%; background: #8e44ad"
+            ></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="log">Ожидание...</div>
+
+      <div style="text-align: center">
+        <button onclick="attack()">🗡 ATТACK</button>
+      </div>
+    </div>
+
+    <script src="game.js"></script>
+  </body>
+</html>
